@@ -1,0 +1,324 @@
+/* styles.css */
+:root {
+  --bg1: #0b0f19;
+  --bg2: #131a2a;
+
+  --card: rgba(255, 255, 255, 0.06);
+  --stroke: rgba(255, 255, 255, 0.12);
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.68);
+
+  --shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+
+  /* Layout + readability */
+  --page-pad-x: 16px;
+  --page-pad-y: 18px;
+  --content-max: 680px;
+
+  /* Ratios:
+     page ratio = width/height = 420/560 = 0.75
+     spread ratio = 2 * page ratio = 1.5
+  */
+  --page-ratio: 0.75;
+  --spread-ratio: 1.5;
+
+  /* Desktop default: open book (spread) */
+  --book-ratio: var(--spread-ratio);
+
+  /* How much screen to use */
+  --book-max-w: 96vw;
+  --book-max-h: 84dvh;
+}
+
+* { box-sizing: border-box; }
+
+/* Lock viewport so the whole page never jumps */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 20% 10%, #223a7a 0%, transparent 55%),
+    radial-gradient(900px 700px at 90% 20%, #6b2b72 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px;
+  border-bottom: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0));
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  max-width: 55vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.18);
+}
+
+.btn:active { transform: scale(0.98); }
+
+.pageInfo {
+  min-width: 72px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pageInfo .sep { padding: 0 6px; opacity: 0.7; }
+
+/* Stage */
+.stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  overflow: hidden;
+}
+
+/* Book shell: maximize size while keeping current ratio */
+.book-shell {
+  width: min(var(--book-max-w), calc(var(--book-max-h) * var(--book-ratio)));
+  height: min(var(--book-max-h), calc(var(--book-max-w) / var(--book-ratio)));
+  margin: 0 auto;
+
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+  position: relative;
+
+  contain: layout paint size;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.book { width: 100%; height: 100%; }
+
+/* Overlay status */
+.status {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+
+  min-height: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+
+/* Pages */
+.page {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+
+  background: #f7f3ea;
+  color: #1d1b16;
+
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+
+/* Scrollable inner */
+.page .inner {
+  height: 100%;
+  padding: var(--page-pad-y) var(--page-pad-x);
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+
+  scrollbar-gutter: stable both-edges;
+}
+
+.page .content {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Scrollbar */
+.page .inner::-webkit-scrollbar { width: 10px; }
+.page .inner::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.18);
+  border-radius: 999px;
+}
+.page .inner::-webkit-scrollbar-track { background: transparent; }
+
+/* Typography */
+.page h1, .page h2 {
+  margin: 0;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  letter-spacing: 0.2px;
+}
+
+.page h1 { font-size: 30px; }
+.page p { margin: 0; font-size: 16px; line-height: 1.58; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #5c5346;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+.tag .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #b08a3a;
+}
+
+.divider {
+  height: 1px;
+  margin: 6px 0;
+  background: rgba(0,0,0,.10);
+}
+
+/* Blocks */
+.block {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.04);
+}
+
+.media {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+
+/* allow scroll gestures over video */
+video.media { touch-action: pan-y; }
+
+.caption { margin-top: 8px; font-size: 13px; color: #4a4236; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.quote {
+  margin-top: auto;
+  padding: 12px 14px;
+
+  border-radius: 12px;
+  background: rgba(0,0,0,.05);
+  font-style: italic;
+  color: #3b342b;
+}
+
+/* Footer hint */
+.hint {
+  flex: 0 0 auto;
+  padding: 10px 14px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.hint-mobile { display: inline; }
+.hint-desktop { display: none; }
+
+/* ✅ Mobile: PageFlip shows portrait (single page) -> switch ratio to page-ratio and maximize */
+@media (max-width: 560px) {
+  :root {
+    --book-ratio: var(--page-ratio);
+    --book-max-w: 96vw;
+    --book-max-h: 82dvh; /* increase if you want even bigger */
+  }
+
+  .stage { padding: 8px 8px; }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* Desktop: more readable + slightly bigger */
+@media (min-width: 900px) {
+  :root {
+    --page-pad-x: 28px;
+    --page-pad-y: 24px;
+    --content-max: 860px;
+
+    --book-ratio: var(--spread-ratio);
+    --book-max-w: 94vw;
+    --book-max-h: 86dvh;
+  }
+
+  .page h1 { font-size: 36px; }
+
+  .hint-mobile { display: none; }
+  .hint-desktop { display: inline; }
+}

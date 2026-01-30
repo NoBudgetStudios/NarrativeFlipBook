@@ -1,0 +1,44 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Flip Book</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar" role="banner">
+      <div class="brand" id="brandTitle" aria-label="Book title">My Book</div>
+
+      <nav class="controls" aria-label="Book controls">
+        <button class="btn" id="prevBtn" type="button" aria-label="Previous page">◀</button>
+
+        <div class="pageInfo" aria-live="polite">
+          <span id="pageNow">1</span><span class="sep">/</span><span id="pageTotal">1</span>
+        </div>
+
+        <button class="btn" id="nextBtn" type="button" aria-label="Next page">▶</button>
+      </nav>
+    </header>
+
+    <main class="stage" role="main">
+      <section class="book-shell" aria-label="Book container">
+        <div id="book" class="book" aria-label="Flip book"></div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="hint" role="contentinfo">
+      <span class="hint-desktop">Drag corners • Arrow keys • Scroll inside pages</span>
+      <span class="hint-mobile">Swipe edges • Tap ▶/◀ • Scroll inside pages</span>
+    </footer>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
