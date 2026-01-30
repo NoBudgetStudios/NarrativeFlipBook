@@ -1,0 +1,90 @@
+{
+  "title": "My Book",
+  "pages": [
+    {
+      "type": "cover",
+      "title": "Cover",
+      "subtitle": "Multimedia Flipbook",
+      "blocks": [
+        { "kind": "text", "value": "Text + images + videos, all driven by JSON." },
+        { "kind": "image", "src": "content/images/image (1).png", "caption": "Cover image" }
+      ]
+    },
+
+    {
+      "type": "chapter",
+      "title": "Page 1",
+      "subtitle": "Intro + hero image",
+      "blocks": [
+        { "kind": "text", "value": "This page demonstrates a simple text + image layout driven entirely by JSON." },
+        { "kind": "image", "src": "content/images/image2.png", "caption": "Hero image" },
+        { "kind": "quote", "value": "Everything you see is just JSON + local files." }
+      ]
+    },
+    {
+      "type": "chapter",
+      "title": "Page 2",
+      "subtitle": "Gallery page",
+      "blocks": [
+        { "kind": "text", "value": "A small gallery using your local PNGs from content/images/." },
+        {
+          "kind": "gallery",
+          "items": [
+            { "src": "content/images/image (1).png", "caption": "Image 3" },
+            { "src": "content/images/image (1).png", "caption": "Image 3" },
+            { "src": "content/images/image (1).png", "caption": "Image 3" },
+            { "src": "content/images/image (1).png", "caption": "Image 3" },
+            { "src": "content/images/image (1).png", "caption": "Image 4" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "title": "Page 3",
+      "subtitle": "Video embed",
+      "blocks": [
+        { "kind": "text", "value": "Embedded MP4 from content/video/. Use controls to play." },
+        {
+          "kind": "video",
+          "src": "content/videos/video1.mp4",
+          "poster": "content/images/image (1).png",
+          "caption": "Video 1",
+          "controls": true,
+          "autoplay": false,
+          "loop": false,
+          "muted": false
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "title": "Page 4",
+      "subtitle": "Mixed media",
+      "blocks": [
+        { "kind": "text", "value": "This page mixes an image and a second video." },
+        { "kind": "image", "src": "content/images/image (1).png", "caption": "Image 5" },
+        {
+          "kind": "video",
+          "src": "content/videos/video1.mp4",
+          "poster": "content/images/image (1).png",
+          "caption": "Video 2",
+          "controls": true,
+          "autoplay": false,
+          "loop": false,
+          "muted": false
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "title": "Page 5",
+      "subtitle": "Closing + recap",
+      "blocks": [
+        { "kind": "text", "value": "Final page: recap of the structure. Add more pages by extending the JSON." },
+        { "kind": "image", "src": "content/images/image (1).png", "caption": "Image 6" },
+        { "kind": "quote", "value": "Now you can author the whole book without touching HTML." }
+      ]
+    }
+  ]
+}
