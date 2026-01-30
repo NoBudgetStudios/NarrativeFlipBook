@@ -1,89 +1,199 @@
 {
-  "title": "My Book",
+  "title": "Baby’s First Year",
   "pages": [
     {
       "type": "cover",
-      "title": "Cover",
-      "subtitle": "Multimedia Flipbook",
+      "title": "Baby’s First Year",
+      "subtitle": "12 months of tiny milestones",
       "blocks": [
-        { "kind": "text", "value": "Text + images + videos, all driven by JSON." },
-        { "kind": "image", "src": "content/images/image (1).png", "caption": "Cover image" }
+        {
+          "kind": "text",
+          "value": "A sweet little memory book for the first year. Add photos, notes, and tiny moments—one month at a time."
+        },
+        {
+          "kind": "image",
+          "src": "content/images/image_1.png",
+          "caption": "Cover photo placeholder (image_1)"
+        },
+        {
+          "kind": "quote",
+          "value": "Small days. Big love."
+        }
       ]
     },
 
     {
-      "type": "chapter",
-      "title": "Page 1",
-      "subtitle": "Intro + hero image",
+      "type": "month",
+      "title": "Month 1",
+      "subtitle": "Hello, world",
       "blocks": [
-        { "kind": "text", "value": "This page demonstrates a simple text + image layout driven entirely by JSON." },
-        { "kind": "image", "src": "content/images/image2.png", "caption": "Hero image" },
-        { "kind": "quote", "value": "Everything you see is just JSON + local files." }
+        { "kind": "text", "value": "The first cuddles, the first sleepy stretches, the first time you made our whole world quieter and brighter at the same time." },
+        { "kind": "image", "src": "content/images/image_2.png", "caption": "Month 1 photo (image_2)" },
+        { "kind": "text", "value": "Memory prompts: first outfit • first visitors • favorite soothing trick • tiniest sound you made." },
+        { "kind": "quote", "value": "You arrived—and everything changed." }
       ]
     },
+
     {
-      "type": "chapter",
-      "title": "Page 2",
-      "subtitle": "Gallery page",
+      "type": "month",
+      "title": "Month 2",
+      "subtitle": "More awake, more you",
       "blocks": [
-        { "kind": "text", "value": "A small gallery using your local PNGs from content/images/." },
-        {
-          "kind": "gallery",
-          "items": [
-            { "src": "content/images/image (1).png", "caption": "Image 3" },
-            { "src": "content/images/image (1).png", "caption": "Image 3" },
-            { "src": "content/images/image (1).png", "caption": "Image 3" },
-            { "src": "content/images/image (1).png", "caption": "Image 3" },
-            { "src": "content/images/image (1).png", "caption": "Image 4" }
-          ]
-        }
+        { "kind": "text", "value": "Your eyes started to follow us like you already knew our stories. Your days got a little more curious." },
+        { "kind": "image", "src": "content/images/image_3.png", "caption": "Month 2 photo (image_3)" },
+        { "kind": "text", "value": "Memory prompts: first real smile • favorite lullaby • cutest stretch • new little sounds." },
+        { "kind": "quote", "value": "That first smile? Unfairly powerful." }
       ]
     },
+
     {
-      "type": "chapter",
-      "title": "Page 3",
-      "subtitle": "Video embed",
+      "type": "month",
+      "title": "Month 3",
+      "subtitle": "Smiles and tiny conversations",
       "blocks": [
-        { "kind": "text", "value": "Embedded MP4 from content/video/. Use controls to play." },
+        { "kind": "text", "value": "You practiced smiling like it was your job. We answered every coo like it was the most important meeting of the day." },
+        { "kind": "image", "src": "content/images/image_1.png", "caption": "Month 3 photo (image_1)" },
+        { "kind": "text", "value": "Memory prompts: tummy-time progress • favorite toy • funniest face • who can make you giggle fastest?" },
+        { "kind": "quote", "value": "We speak fluent baby now." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 4",
+      "subtitle": "Curious hands",
+      "blocks": [
+        { "kind": "text", "value": "Those little hands got busy—grabbing, holding, discovering. Everything became interesting (including our hair)." },
+        { "kind": "image", "src": "content/images/image_2.png", "caption": "Month 4 photo (image_2)" },
+        { "kind": "text", "value": "Memory prompts: what you love to grab • new routine • favorite book • first big laugh." },
+        { "kind": "quote", "value": "Tiny hands. Giant curiosity." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 5",
+      "subtitle": "Giggles and personality",
+      "blocks": [
+        { "kind": "text", "value": "Your personality started to shine through—your preferences, your reactions, your little ‘I like this!’ face." },
+        { "kind": "image", "src": "content/images/image_3.png", "caption": "Month 5 photo (image_3)" },
+        { "kind": "text", "value": "Memory prompts: favorite sound • funniest thing to you • new skill • best sleepy cuddle position." },
+        { "kind": "quote", "value": "You’re not just growing—you’re becoming." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 6",
+      "subtitle": "Half a year of magic",
+      "blocks": [
+        { "kind": "text", "value": "Six months in, and you already feel like you’ve always been here. New foods, new faces, new surprises." },
+        { "kind": "image", "src": "content/images/image_1.png", "caption": "Month 6 photo (image_1)" },
         {
           "kind": "video",
-          "src": "content/videos/video1.mp4",
-          "poster": "content/images/image (1).png",
-          "caption": "Video 1",
+          "src": "content/videos/video_1.mp4",
+          "poster": "content/images/image_2.png",
+          "caption": "A favorite clip from Month 6 (video_1)",
           "controls": true,
           "autoplay": false,
           "loop": false,
           "muted": false
-        }
+        },
+        { "kind": "text", "value": "Memory prompts: first food reactions • new bedtime ritual • favorite “game” • cutest babble." },
+        { "kind": "quote", "value": "Half a year, a whole universe." }
       ]
     },
+
     {
-      "type": "chapter",
-      "title": "Page 4",
-      "subtitle": "Mixed media",
+      "type": "month",
+      "title": "Month 7",
+      "subtitle": "Rolling, reaching, exploring",
       "blocks": [
-        { "kind": "text", "value": "This page mixes an image and a second video." },
-        { "kind": "image", "src": "content/images/image (1).png", "caption": "Image 5" },
+        { "kind": "text", "value": "You found new ways to get where you want. The world got bigger—and you looked ready for it." },
+        { "kind": "image", "src": "content/images/image_2.png", "caption": "Month 7 photo (image_2)" },
+        { "kind": "text", "value": "Memory prompts: new movement • favorite snack • a new expression • the silliest moment this month." },
+        { "kind": "quote", "value": "Adventure mode: ON." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 8",
+      "subtitle": "Little routines, big bonds",
+      "blocks": [
+        { "kind": "text", "value": "You started to recognize patterns—familiar voices, favorite places, the moments that mean ‘safe’ and ‘home’." },
+        { "kind": "image", "src": "content/images/image_3.png", "caption": "Month 8 photo (image_3)" },
+        { "kind": "text", "value": "Memory prompts: favorite person to cuddle • favorite song • new sound you make • something you learned to love." },
+        { "kind": "quote", "value": "Home is you, too." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 9",
+      "subtitle": "So close to words",
+      "blocks": [
+        { "kind": "text", "value": "You tried new sounds like you were testing the language. Your babbles started to feel like messages." },
+        { "kind": "image", "src": "content/images/image_1.png", "caption": "Month 9 photo (image_1)" },
+        { "kind": "text", "value": "Memory prompts: favorite babble • new gesture • best ‘serious face’ moment • funniest peekaboo reaction." },
+        { "kind": "quote", "value": "Your voice is finding its way." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 10",
+      "subtitle": "Busy, brave, bright",
+      "blocks": [
+        { "kind": "text", "value": "You became a tiny explorer with opinions. Curious about everything—and determined about what you want." },
+        { "kind": "image", "src": "content/images/image_2.png", "caption": "Month 10 photo (image_2)" },
+        { "kind": "text", "value": "Memory prompts: favorite toy • new ‘dance move’ • sweetest habit • what makes you instantly happy." },
+        { "kind": "quote", "value": "Confidence, in miniature." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 11",
+      "subtitle": "Almost one",
+      "blocks": [
+        { "kind": "text", "value": "Eleven months of you. The tiny newborn feels like a memory, and here you are—bigger, stronger, unmistakably yourself." },
+        { "kind": "image", "src": "content/images/image_3.png", "caption": "Month 11 photo (image_3)" },
+        { "kind": "text", "value": "Memory prompts: funniest habit • favorite book • a proud moment • a moment that melted us." },
+        { "kind": "quote", "value": "You’re growing—our love is, too." }
+      ]
+    },
+
+    {
+      "type": "month",
+      "title": "Month 12",
+      "subtitle": "One whole year",
+      "blocks": [
+        { "kind": "text", "value": "Happy first birthday. A year of firsts, a year of learning each other, a year that somehow flew and lasted forever." },
+        { "kind": "image", "src": "content/images/image_1.png", "caption": "Month 12 photo (image_1)" },
+        { "kind": "text", "value": "Memory prompts: birthday details • favorite meal • favorite word/sound • new skill • what we want to remember most." },
+        { "kind": "quote", "value": "One year down. A lifetime to go." }
+      ]
+    },
+
+    {
+      "type": "back",
+      "title": "Back Page",
+      "subtitle": "A note to future you",
+      "blocks": [
         {
-          "kind": "video",
-          "src": "content/videos/video1.mp4",
-          "poster": "content/images/image (1).png",
-          "caption": "Video 2",
-          "controls": true,
-          "autoplay": false,
-          "loop": false,
-          "muted": false
+          "kind": "text",
+          "value": "Write a message for your child to read later. Something about this year: the little moments, the hard days, the love that filled every corner."
+        },
+        {
+          "kind": "image",
+          "src": "content/images/image_2.png",
+          "caption": "Back page photo placeholder (image_2)"
+        },
+        {
+          "kind": "quote",
+          "value": "May you always feel how loved you were from the very beginning."
         }
-      ]
-    },
-    {
-      "type": "chapter",
-      "title": "Page 5",
-      "subtitle": "Closing + recap",
-      "blocks": [
-        { "kind": "text", "value": "Final page: recap of the structure. Add more pages by extending the JSON." },
-        { "kind": "image", "src": "content/images/image (1).png", "caption": "Image 6" },
-        { "kind": "quote", "value": "Now you can author the whole book without touching HTML." }
       ]
     }
   ]
