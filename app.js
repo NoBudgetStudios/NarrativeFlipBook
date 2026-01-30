@@ -1,6 +1,5 @@
-// app.js
 /**
- * Flip Book — stable layout + scroll-safe + video-safe
+ * Flip Book — stable layout + scroll-safe + media-safe (video + audio)
  * Driven by: content/content.json
  */
 
@@ -19,10 +18,7 @@ const App = (() => {
       minHeight: 360,
       maxHeight: 1400,
       maxShadowOpacity: 0.35,
-
-      // ✅ Cover enabled again
       showCover: true,
-
       mobileScrollSupport: true
     }
   };
@@ -72,7 +68,7 @@ const App = (() => {
     },
 
     refreshAfterMediaLoad(container, onRefresh) {
-      const media = container.querySelectorAll("img, video");
+      const media = container.querySelectorAll("img, video, audio");
       let pending = media.length;
       if (pending === 0) return;
 
@@ -86,7 +82,10 @@ const App = (() => {
           if (m.complete) done();
           else m.addEventListener("load", done, { once: true });
         } else {
+          // video/audio
           m.addEventListener("loadedmetadata", done, { once: true });
+          // some browsers may not fire metadata for audio quickly; fallback
+          m.addEventListener("canplay", done, { once: true });
         }
       });
     }
@@ -94,7 +93,6 @@ const App = (() => {
 
   /* ---------- interaction shielding ---------- */
   const Interaction = {
-    // Stop PageFlip from hijacking scroll/pointer events inside page content
     enableInnerScroll(inner) {
       const stop = (e) => e.stopPropagation();
       inner.addEventListener("wheel", stop, { passive: true });
@@ -103,19 +101,20 @@ const App = (() => {
       inner.addEventListener("pointerdown", stop, { passive: true });
     },
 
-    // Allow scroll on top of video, but stop taps from starting a flip-drag
-    protectVideo(video) {
+    protectMediaControls(el) {
+      // Allow scroll gestures above the media element
       const stopOnly = (e) => e.stopPropagation();
-      video.addEventListener("wheel", stopOnly, { passive: true });
-      video.addEventListener("touchmove", stopOnly, { passive: true });
+      el.addEventListener("wheel", stopOnly, { passive: true });
+      el.addEventListener("touchmove", stopOnly, { passive: true });
 
+      // Stop taps/clicks from starting a flip drag
       const stopTap = (e) => {
         e.stopPropagation();
         e.preventDefault();
       };
 
       ["pointerdown", "click", "dblclick", "touchstart"].forEach((evt) => {
-        video.addEventListener(evt, stopTap, { passive: false });
+        el.addEventListener(evt, stopTap, { passive: false });
       });
     }
   };
@@ -138,18 +137,13 @@ const App = (() => {
 
         case "image": {
           const wrap = Utils.create("div", { className: "block" });
-
           const img = Utils.create("img", {
             className: "media",
             attrs: { src: block.src, alt: block.caption || "" }
           });
-
           wrap.appendChild(img);
 
-          if (block.caption) {
-            wrap.appendChild(Utils.create("div", { className: "caption", text: block.caption }));
-          }
-
+          if (block.caption) wrap.appendChild(Utils.create("div", { className: "caption", text: block.caption }));
           content.appendChild(wrap);
           return;
         }
@@ -168,13 +162,31 @@ const App = (() => {
           video.preload = "metadata";
           if (block.poster) video.poster = block.poster;
 
-          Interaction.protectVideo(video);
+          Interaction.protectMediaControls(video);
 
           wrap.appendChild(video);
+          if (block.caption) wrap.appendChild(Utils.create("div", { className: "caption", text: block.caption }));
+          content.appendChild(wrap);
+          return;
+        }
 
-          if (block.caption) {
-            wrap.appendChild(Utils.create("div", { className: "caption", text: block.caption }));
-          }
+        /* ✅ NEW: audio block */
+        case "audio": {
+          const wrap = Utils.create("div", { className: "block audioWrap" });
+
+          const audio = document.createElement("audio");
+          audio.className = "media";
+          audio.src = block.src;
+          audio.controls = block.controls ?? true;
+          audio.autoplay = !!block.autoplay;
+          audio.loop = !!block.loop;
+          audio.muted = !!block.muted;
+          audio.preload = "metadata";
+
+          Interaction.protectMediaControls(audio);
+
+          wrap.appendChild(audio);
+          if (block.caption) wrap.appendChild(Utils.create("div", { className: "caption", text: block.caption }));
 
           content.appendChild(wrap);
           return;
@@ -186,18 +198,13 @@ const App = (() => {
 
           for (const item of block.items || []) {
             const cell = Utils.create("div");
-
             const img = Utils.create("img", {
               className: "media",
               attrs: { src: item.src, alt: item.caption || "" }
             });
-
             cell.appendChild(img);
 
-            if (item.caption) {
-              cell.appendChild(Utils.create("div", { className: "caption", text: item.caption }));
-            }
-
+            if (item.caption) cell.appendChild(Utils.create("div", { className: "caption", text: item.caption }));
             grid.appendChild(cell);
           }
 
@@ -275,12 +282,9 @@ const App = (() => {
   const Responsive = {
     apply(pageFlip) {
       const small = Utils.isSmallScreen();
-
-      // Prefer portrait mode on mobile if supported
       try {
         if (typeof pageFlip.setPortrait === "function") pageFlip.setPortrait(small);
       } catch {}
-
       try { pageFlip.update(); } catch {}
     }
   };
@@ -310,12 +314,10 @@ const App = (() => {
       FlipUI.wireControls(pageFlip);
       FlipUI.wirePager(pageFlip);
 
-      // Media dimension resolution -> update
       Utils.refreshAfterMediaLoad(bookEl, () => {
         try { pageFlip.update(); } catch {}
       });
 
-      // Resize
       const onResize = Utils.debounce(() => Responsive.apply(pageFlip), CONFIG.resizeDebounceMs);
       window.addEventListener("resize", onResize);
 

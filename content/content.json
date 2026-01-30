@@ -6,19 +6,9 @@
       "title": "Baby’s First Year",
       "subtitle": "12 months of tiny milestones",
       "blocks": [
-        {
-          "kind": "text",
-          "value": "A sweet little memory book for the first year. Add photos, notes, and tiny moments—one month at a time."
-        },
-        {
-          "kind": "image",
-          "src": "content/images/image_1.png",
-          "caption": "Cover photo placeholder (image_1)"
-        },
-        {
-          "kind": "quote",
-          "value": "Small days. Big love."
-        }
+        { "kind": "text", "value": "A sweet little memory book for the first year. Add photos, notes, and tiny moments—one month at a time." },
+        { "kind": "image", "src": "content/images/image_1.png", "caption": "Cover photo placeholder (image_1)" },
+        { "kind": "quote", "value": "Small days. Big love." }
       ]
     },
 
@@ -99,7 +89,15 @@
           "loop": false,
           "muted": false
         },
-        { "kind": "text", "value": "Memory prompts: first food reactions • new bedtime ritual • favorite “game” • cutest babble." },
+        {
+          "kind": "audio",
+          "src": "content/audios/audio_1.mp3",
+          "caption": "A sweet audio memory (audio_1)",
+          "controls": true,
+          "autoplay": false,
+          "loop": false,
+          "muted": false
+        },
         { "kind": "quote", "value": "Half a year, a whole universe." }
       ]
     },
@@ -111,7 +109,15 @@
       "blocks": [
         { "kind": "text", "value": "You found new ways to get where you want. The world got bigger—and you looked ready for it." },
         { "kind": "image", "src": "content/images/image_2.png", "caption": "Month 7 photo (image_2)" },
-        { "kind": "text", "value": "Memory prompts: new movement • favorite snack • a new expression • the silliest moment this month." },
+        {
+          "kind": "audio",
+          "src": "content/audios/audio_1.mp3",
+          "caption": "Favorite lullaby / babbles (audio_1)",
+          "controls": true,
+          "autoplay": false,
+          "loop": false,
+          "muted": false
+        },
         { "kind": "quote", "value": "Adventure mode: ON." }
       ]
     },
@@ -123,7 +129,6 @@
       "blocks": [
         { "kind": "text", "value": "You started to recognize patterns—familiar voices, favorite places, the moments that mean ‘safe’ and ‘home’." },
         { "kind": "image", "src": "content/images/image_3.png", "caption": "Month 8 photo (image_3)" },
-        { "kind": "text", "value": "Memory prompts: favorite person to cuddle • favorite song • new sound you make • something you learned to love." },
         { "kind": "quote", "value": "Home is you, too." }
       ]
     },
@@ -135,7 +140,6 @@
       "blocks": [
         { "kind": "text", "value": "You tried new sounds like you were testing the language. Your babbles started to feel like messages." },
         { "kind": "image", "src": "content/images/image_1.png", "caption": "Month 9 photo (image_1)" },
-        { "kind": "text", "value": "Memory prompts: favorite babble • new gesture • best ‘serious face’ moment • funniest peekaboo reaction." },
         { "kind": "quote", "value": "Your voice is finding its way." }
       ]
     },
@@ -147,7 +151,6 @@
       "blocks": [
         { "kind": "text", "value": "You became a tiny explorer with opinions. Curious about everything—and determined about what you want." },
         { "kind": "image", "src": "content/images/image_2.png", "caption": "Month 10 photo (image_2)" },
-        { "kind": "text", "value": "Memory prompts: favorite toy • new ‘dance move’ • sweetest habit • what makes you instantly happy." },
         { "kind": "quote", "value": "Confidence, in miniature." }
       ]
     },
@@ -159,7 +162,6 @@
       "blocks": [
         { "kind": "text", "value": "Eleven months of you. The tiny newborn feels like a memory, and here you are—bigger, stronger, unmistakably yourself." },
         { "kind": "image", "src": "content/images/image_3.png", "caption": "Month 11 photo (image_3)" },
-        { "kind": "text", "value": "Memory prompts: funniest habit • favorite book • a proud moment • a moment that melted us." },
         { "kind": "quote", "value": "You’re growing—our love is, too." }
       ]
     },
@@ -171,7 +173,6 @@
       "blocks": [
         { "kind": "text", "value": "Happy first birthday. A year of firsts, a year of learning each other, a year that somehow flew and lasted forever." },
         { "kind": "image", "src": "content/images/image_1.png", "caption": "Month 12 photo (image_1)" },
-        { "kind": "text", "value": "Memory prompts: birthday details • favorite meal • favorite word/sound • new skill • what we want to remember most." },
         { "kind": "quote", "value": "One year down. A lifetime to go." }
       ]
     },
@@ -181,19 +182,18 @@
       "title": "Back Page",
       "subtitle": "A note to future you",
       "blocks": [
+        { "kind": "text", "value": "Write a message for your child to read later. Something about this year: the little moments, the hard days, the love that filled every corner." },
+        { "kind": "image", "src": "content/images/image_2.png", "caption": "Back page photo placeholder (image_2)" },
         {
-          "kind": "text",
-          "value": "Write a message for your child to read later. Something about this year: the little moments, the hard days, the love that filled every corner."
+          "kind": "audio",
+          "src": "content/audios/audio_1.mp3",
+          "caption": "A voice note for the future (audio_1)",
+          "controls": true,
+          "autoplay": false,
+          "loop": false,
+          "muted": false
         },
-        {
-          "kind": "image",
-          "src": "content/images/image_2.png",
-          "caption": "Back page photo placeholder (image_2)"
-        },
-        {
-          "kind": "quote",
-          "value": "May you always feel how loved you were from the very beginning."
-        }
+        { "kind": "quote", "value": "May you always feel how loved you were from the very beginning." }
       ]
     }
   ]
